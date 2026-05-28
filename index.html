@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="./index.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+</head>
+
+<body>
+    <div class="main">
+    <div class="WeatherBox">
+        
+
+        <div class="search">
+            <input type="text" class="input" placeholder="Search city...">
+            <button class="btn">🔍</button>
+        </div>
+
+        <div class="weather-content">
+
+            <h1 class="location">Chennai</h1>
+
+            <div class="temp-box">
+                <h1 class="temp">28°C</h1>
+                <p class="description">Cloudy Weather</p>
+            </div>
+
+            <div class="details">
+
+                <div class="card">
+                    <span>💨 Wind</span>
+                    <h2 class="wind">12 km/h</h2>
+                </div>
+
+                <div class="card">
+                    <span>💧 Humidity</span>
+                    <h2 class="humidity">65%</h2>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+    <script>
+        const input = document.querySelector('.input');
+        const btn = document.querySelector('.btn');
+
+
+        const apiKey = 'a3546236783e96035a864952598f9c32';
+        const apiurl = 'https://api.openweathermap.org/data/2.5/weather?units=metric&q=';
+
+        async function weather(city) {
+
+            const response = await fetch(apiurl + city + `&appid=${apiKey}`);
+            const data = await response.json();
+
+            console.log(data);
+
+            document.querySelector('.location').innerHTML = "Location: " + data.name;
+            document.querySelector('.wind').innerHTML = data.wind.speed + " km/h";
+            document.querySelector('.humidity').innerHTML = data.main.humidity + "%";
+            document.querySelector('.temp').innerHTML = Math.round(data.main.temp) + " °C";
+        }
+
+        btn.addEventListener("click", () => {
+            weather(input.value);
+        });
+    </script>
+</body>
+
+</html>
