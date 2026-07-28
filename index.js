@@ -29,6 +29,17 @@ function weather(final) {
     }
 }
 
+document.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault(); // Prevent default form behavior
+        document.getElementById("submitBtn").click(); // Trigger button click
+      }
+    });
+
+document.getElementById("submitBtn").addEventListener("click", function() {
+      alert("Form submitted!");
+    });
+
 btn.addEventListener("click", () => {
     weather(input.value);
 });
