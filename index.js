@@ -8,38 +8,23 @@ let input = document.querySelector('.input'),
     out = document.querySelector('.out');
 
 function weather(final) {
-
-
-    // final = final.toLowerCase();
-
-    if (final == sun) {
-        out.innerHTML = sun;
-    }
-    else if (final == cloud) {
-        out.innerHTML = cloud;
-    }
-    else if (final == rain) {
-        out.innerHTML = rain;
-    }
-    else if (final == snow) {
-        out.innerHTML = snow;
-    }
-    else {
-        out.innerHTML = "error";
-    }
+    final = final.toLowerCase(); // normalize input
+    if (final === sun) out.innerHTML = sun;
+    else if (final === cloud) out.innerHTML = cloud;
+    else if (final === rain) out.innerHTML = rain;
+    else if (final === snow) out.innerHTML = snow;
+    else out.innerHTML = "error";
 }
 
+// Press Enter triggers button click
 document.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        event.preventDefault(); // Prevent default form behavior
-        document.getElementById("submitBtn").click(); // Trigger button click
-      }
-    });
+  if (event.key === "Enter") {
+    event.preventDefault();
+    btn.click();
+  }
+});
 
-document.getElementById("submitBtn").addEventListener("click", function() {
-      alert("Form submitted!");
-    });
-
+// Button click runs weather check
 btn.addEventListener("click", () => {
     weather(input.value);
 });
